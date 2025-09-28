@@ -1,22 +1,11 @@
 "use server";
 
-import { z } from "zod";
-import { summarizeProblemDescription } from "@/ai/flows/summarize-problem-description";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { summarizeProblemDescription } from "@/ai/flows/summarize-problem-description";
+import { newProblemSchema } from "./schema";
+import type { FormState } from "./schema";
 
-export const newProblemSchema = z.object({
-  title: z.string().min(5, "Title must be at least 5 characters long."),
-  description: z.string().min(20, "Description must be at least 20 characters long."),
-  tags: z.string().min(1, "Please add at least one tag."),
-  priority: z.enum(["Urgent", "Normal", "Long-Term"]),
-});
-
-export type FormState = {
-  message: string;
-  fields?: Record<string, string>;
-  issues?: string[];
-} | null;
 
 export async function createProblemAction(prevState: FormState, data: FormData): Promise<FormState> {
   const formData = Object.fromEntries(data);
