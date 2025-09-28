@@ -55,8 +55,7 @@ export default function Home() {
                 <ProblemCard 
                   key={problem.id}
                   problem={problem}
-                  style={{ animationDelay: `${index * 100}ms` }}
-                  className="animate-fade-in-up opacity-0"
+                  animationDelay={index * 100}
                 />
               ))}
             </div>
@@ -69,8 +68,7 @@ export default function Home() {
                 <ProblemCard 
                   key={problem.id}
                   problem={problem}
-                  style={{ animationDelay: `${(trendingProblems.length + index) * 100}ms` }}
-                  className="animate-fade-in-up opacity-0"
+                  animationDelay={(trendingProblems.length + index) * 100}
                 />
               ))}
             </div>

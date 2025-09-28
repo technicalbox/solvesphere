@@ -1,3 +1,5 @@
+"use client";
+
 import { Problem } from '@/lib/placeholder-data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -5,10 +7,11 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { ArrowUp, MessageSquare } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import type { HTMLAttributes } from 'react';
+import { HTMLAttributes, useEffect, useState } from 'react';
 
 interface ProblemCardProps extends HTMLAttributes<HTMLDivElement> {
   problem: Problem;
+  animationDelay?: number;
 }
 
 const priorityColors: Record<Problem['priority'], string> = {
@@ -17,10 +20,23 @@ const priorityColors: Record<Problem['priority'], string> = {
   'Long-Term': 'bg-blue-500/20 text-blue-400 border-blue-500/30',
 };
 
-export function ProblemCard({ problem, className, ...props }: ProblemCardProps) {
+export function ProblemCard({ problem, className, animationDelay = 0, ...props }: ProblemCardProps) {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <Link href={`/problem/${problem.id}`} className="block h-full">
-      <Card className={cn("glass-card neon-glow flex flex-col h-full", className)} {...props}>
+      <Card 
+        className={cn(
+            "glass-card neon-glow flex flex-col h-full opacity-0",
+            isMounted && "animate-fade-in-up",
+            className
+        )}
+        style={isMounted ? { animationDelay: `${animationDelay}ms`, ...props.style } : { ...props.style }}
+        {...props}>
         <CardHeader>
           <div className="flex items-start justify-between gap-4">
              <CardTitle className="text-lg font-semibold line-clamp-2">{problem.title}</CardTitle>
