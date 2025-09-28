@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useFormStatus } from "react-dom";
 import { createProblemAction } from "./actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,7 +31,7 @@ function SubmitButton() {
 }
 
 export default function NewProblemPage() {
-  const [state, formAction] = useFormState(createProblemAction, null);
+  const [state, formAction] = useActionState(createProblemAction, null);
   const { toast } = useToast();
   const [description, setDescription] = useState("");
 
