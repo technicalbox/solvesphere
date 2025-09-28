@@ -53,18 +53,20 @@ export const Logo = (props: SVGProps<SVGSVGElement>) => {
                 </radialGradient>
             </defs>
             
-            <circle cx="50" cy="50" r="50" fill="url(#sphere-main)" stroke="hsl(var(--primary) / 0.3)" />
-            <circle cx="50" cy="50" r="50" fill="url(#sphere-glow)" />
+            <g style={{ animation: 'sphere-rotate 20s linear infinite' }}>
+              <circle cx="50" cy="50" r="50" fill="url(#sphere-main)" stroke="hsl(var(--primary) / 0.3)" />
+              <circle cx="50" cy="50" r="50" fill="url(#sphere-glow)" />
 
-            {/* <!-- Animated Rings --> */}
-            <g style={{ animation: 'orbit-xy 12s linear infinite' }}>
-                <ellipse cx="50" cy="50" rx="48" ry="18" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeOpacity="0.7" transform="rotate(-15 50 50)" />
-            </g>
-            <g style={{ animation: 'orbit-yx 10s linear infinite' }}>
-                <ellipse cx="50" cy="50" rx="24" ry="48" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeOpacity="0.7" transform="rotate(15 50 50)" />
-            </g>
-            <g style={{ animation: 'orbit-z 8s linear infinite' }}>
-                 <ellipse cx="50" cy="50" rx="40" ry="40" stroke="hsl(var(--accent) / 0.5)" strokeWidth="1" strokeDasharray="4 8" />
+              {/* <!-- Animated Rings --> */}
+              <g>
+                  <ellipse cx="50" cy="50" rx="48" ry="18" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeOpacity="0.7" transform="rotate(-15 50 50)" />
+              </g>
+              <g>
+                  <ellipse cx="50" cy="50" rx="24" ry="48" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeOpacity="0.7" transform="rotate(15 50 50)" />
+              </g>
+              <g>
+                  <ellipse cx="50" cy="50" rx="40" ry="40" stroke="hsl(var(--accent) / 0.5)" strokeWidth="1" strokeDasharray="4 8" />
+              </g>
             </g>
         </svg>
     )

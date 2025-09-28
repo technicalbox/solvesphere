@@ -116,17 +116,11 @@
   }
 }
 
-@keyframes orbit-xy {
-  from { transform: rotate(-15 50 50) rotate(0deg); }
-  to { transform: rotate(-15 50 50) rotate(360deg); }
-}
-
-@keyframes orbit-yx {
-  from { transform: rotate(15 50 50) rotate(0deg); }
-  to { transform: rotate(15 50 50) rotate(-360deg); }
-}
-
-@keyframes orbit-z {
-  from { transform: rotate(0 50 50); }
-  to { transform: rotate(360deg 50 50); }
+@keyframes sphere-rotate {
+  from {
+    transform: rotate3d(0, 1, 0, 0deg);
+  }
+  to {
+    transform: rotate3d(0, 1, 0, 360deg);
+  }
 }
