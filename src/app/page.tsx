@@ -52,6 +52,7 @@ export default function Home() {
                   key={problem.id}
                   problem={problem}
                   isFeatured={index === 0}
+                  style={{ animationDelay: `${index * 100}ms` }}
                 />
               ))}
             </div>
@@ -60,10 +61,11 @@ export default function Home() {
           <div>
             <h2 className="text-3xl font-bold tracking-tight mb-6">Latest Problems</h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {otherProblems.map((problem) => (
+              {otherProblems.map((problem, index) => (
                 <ProblemCard 
                   key={problem.id}
                   problem={problem}
+                  style={{ animationDelay: `${(trendingProblems.length + index) * 100}ms` }}
                 />
               ))}
             </div>

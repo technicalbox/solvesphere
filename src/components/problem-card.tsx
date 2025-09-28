@@ -59,7 +59,7 @@ export function ProblemCard({ problem, className, isFeatured = false, ...props }
             priorityConfig.glow,
             className
         )}
-        style={{ ...props.style }}
+        style={{ animationDelay: isMounted ? (props.style?.animationDelay || '0s') : '0s', ...props.style }}
         {...props}>
         <CardHeader>
           <div className="flex items-start justify-between gap-4">
