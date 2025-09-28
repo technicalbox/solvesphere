@@ -22,7 +22,7 @@ export default function Home() {
            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background to-transparent" />
           <div className="relative z-10 container flex flex-col items-center gap-6">
              <Logo className="w-20 h-20 text-gradient animate-fade-in-up" />
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-gradient bg-gradient-to-r from-primary to-accent bg-[length:200%_auto] animate-title-gradient">
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter text-gradient bg-gradient-to-r from-primary to-accent bg-[length:200%_auto] animate-title-gradient">
               SolveSphere
             </h1>
             <TypewriterEffect />

@@ -13,16 +13,16 @@
     --popover: 225 33% 9%;
     --popover-foreground: 240 5% 88%;
 
-    --primary: 283 50% 61%; /* #B16CEA */
+    --primary: 283 81% 54%;      /* #BE29EC */
     --primary-foreground: 240 5% 88%;
 
-    --secondary: 167 95% 58%; /* #2AFADF */
+    --secondary: 173 86% 62%;    /* #4FD1C5 */
     --secondary-foreground: 225 33% 9%;
 
     --muted: 223 14% 30%; /* #A3AAB4 */
     --muted-foreground: 223 14% 50%; 
 
-    --accent: 167 95% 58%;
+    --accent: 173 86% 62%;       /* #4FD1C5 */
     --accent-foreground: 225 33% 9%;
 
     --destructive: 0 100% 71%; /* #FF6B6B */
@@ -30,7 +30,7 @@
 
     --border: 240 2% 24%; /* #2E2E3E */
     --input: 240 2% 24%;
-    --ring: 167 95% 58%;
+    --ring: 173 86% 62%; /* #4FD1C5 */
 
     --radius: 0.5rem;
   }
