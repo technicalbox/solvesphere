@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Search, Plus, Zap, ArrowDown } from "lucide-react";
+import { Plus, Zap, ArrowDown } from "lucide-react";
 import { problems } from "@/lib/placeholder-data";
 import { ProblemCard } from "@/components/problem-card";
 import Link from "next/link";

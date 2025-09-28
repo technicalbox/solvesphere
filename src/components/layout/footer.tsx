@@ -21,7 +21,7 @@ export function SiteFooter() {
           </p>
         </div>
         <p className="text-center text-sm text-muted-foreground">
-          &copy; {year ?? new Date().getFullYear()} SolveSphere. All Rights Reserved.
+          &copy; {year ?? ''} SolveSphere. All Rights Reserved.
         </p>
       </div>
     </footer>
