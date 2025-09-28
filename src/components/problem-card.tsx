@@ -15,7 +15,7 @@ interface ProblemCardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const priorityClasses: Record<Problem['priority'], { glow: string, tag: string }> = {
-  'Urgent': { glow: 'neon-glow-urgent', tag: 'border-red-500/30 bg-red-500/10 text-red-400' },
+  'Urgent': { glow: 'neon-glow-urgent', tag: 'border-destructive/30 bg-destructive/10 text-destructive' },
   'Normal': { glow: 'neon-glow-normal', tag: 'border-teal-500/30 bg-teal-500/10 text-teal-400' },
   'Long-Term': { glow: '', tag: 'border-blue-500/30 bg-blue-500/10 text-blue-400' },
 };

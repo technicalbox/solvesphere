@@ -27,7 +27,7 @@ export function SearchBar() {
 
   return (
     <div className="relative">
-      <div className={`absolute -inset-2 bg-primary/20 rounded-full blur-xl transition-opacity duration-500 ${isFocused ? 'opacity-50' : 'opacity-0'}`} />
+      <div className={`absolute -inset-2 bg-gradient-to-r from-primary to-accent rounded-full blur-xl transition-opacity duration-500 ${isFocused ? 'opacity-30' : 'opacity-0'}`} />
         <div className="relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input

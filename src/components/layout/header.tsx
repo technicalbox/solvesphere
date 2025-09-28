@@ -28,7 +28,7 @@ export function SiteHeader() {
 
   return (
     <header className={cn(
-      "sticky top-0 z-50 w-full border-b border-border/20 bg-transparent transition-all duration-300",
+      "sticky top-0 z-50 w-full border-b border-white/10 bg-transparent transition-all duration-300",
       isScrolled ? "bg-background/80 backdrop-blur-lg" : "backdrop-blur-sm"
     )}>
       <div className={cn(
@@ -37,7 +37,7 @@ export function SiteHeader() {
       )}>
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Logo className="h-6 w-6 text-primary" />
+            <Logo className="h-6 w-6 text-gradient" />
             <span className="hidden font-bold sm:inline-block">
               SolveSphere
             </span>

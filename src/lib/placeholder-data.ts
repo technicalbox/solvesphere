@@ -75,5 +75,35 @@ export type Problem = {
       createdAt: '1 day ago',
       isTrending: true,
     },
+     {
+      id: '5',
+      title: 'Food Waste Reduction Initiative',
+      description: 'A significant amount of edible food is wasted by local restaurants and grocery stores. We need a system to collect this surplus food and distribute it to those in need, reducing waste and fighting hunger simultaneously. Seeking logistics experts, app developers, and community organizers.',
+      author: {
+        name: 'FoodSaver',
+        avatarUrl: 'https://i.pravatar.cc/150?u=foodsaver',
+      },
+      tags: ['food-waste', 'sustainability', 'community', 'hunger'],
+      priority: 'Urgent',
+      upvotes: 210,
+      commentsCount: 55,
+      createdAt: '2 days ago',
+      isTrending: false,
+    },
+    {
+      id: '6',
+      title: 'Public Art Project to Revitalize Main Street',
+      description: 'Main Street has several blank walls that could be turned into vibrant murals, reflecting our community\'s history and culture. This project aims to beautify our town center, attract visitors, and provide a platform for local artists. We need artists, project managers, and fundraisers.',
+      author: {
+        name: 'ArtAlive',
+        avatarUrl: 'https://i.pravatar.cc/150?u=artalive',
+      },
+      tags: ['art', 'community', 'revitalization', 'culture'],
+      priority: 'Long-Term',
+      upvotes: 68,
+      commentsCount: 18,
+      createdAt: '3 weeks ago',
+      isTrending: false,
+    }
   ];
   

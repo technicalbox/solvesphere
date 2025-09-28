@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Plus, Zap, ArrowDown } from "lucide-react";
+import { ArrowDown, Plus, Zap } from "lucide-react";
 import { problems } from "@/lib/placeholder-data";
 import { ProblemCard } from "@/components/problem-card";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/layout/header";
 import { SiteFooter } from "@/components/layout/footer";
 import { SearchBar } from "@/components/search-bar";
 import { TypewriterEffect } from "@/components/typewriter-effect";
+import { Logo } from "@/components/icons";
 
 export default function Home() {
   const trendingProblems = problems.filter(p => p.isTrending);
@@ -16,18 +17,12 @@ export default function Home() {
     <>
       <SiteHeader />
       <main className="flex-1">
-        <section className="relative w-full h-[60vh] flex items-center justify-center text-center overflow-hidden">
-          <div 
-            className="absolute inset-0 bg-cover bg-center z-0" 
-            style={{ 
-              backgroundImage: "url('https://picsum.photos/seed/hero/1920/1080')",
-              filter: 'blur(8px) brightness(0.4)'
-            }}
-            data-ai-hint="abstract network"
-          />
-           <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-accent/10 animate-pulse " />
-          <div className="relative z-10 container flex flex-col items-center gap-4">
-            <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-primary via-accent to-secondary-foreground bg-[length:200%_auto] animate-title-gradient bg-clip-text text-transparent tracking-tighter">
+        <section className="relative w-full h-[80vh] flex items-center justify-center text-center overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10 animate-[pulse_8s_ease-in-out_infinite]" />
+           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background to-transparent" />
+          <div className="relative z-10 container flex flex-col items-center gap-6">
+             <Logo className="w-20 h-20 text-gradient animate-fade-in-up" />
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-gradient bg-gradient-to-r from-primary to-accent bg-[length:200%_auto] animate-title-gradient">
               SolveSphere
             </h1>
             <TypewriterEffect />
@@ -77,7 +72,7 @@ export default function Home() {
       <Link href="/new">
         <Button
           size="lg"
-          className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg neon-glow-primary"
+          className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg neon-glow-primary bg-gradient-to-br from-primary to-accent/70 hover:scale-110 transition-transform"
           aria-label="Post a new problem"
         >
           <Plus className="h-8 w-8" />

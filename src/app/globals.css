@@ -4,33 +4,33 @@
 
 @layer base {
   :root {
-    --background: 222 47% 11%; /* #0F172A */
-    --foreground: 210 40% 98%; /* #E2E8F0 */
+    --background: 225 33% 9%; /* #0E0F1A */
+    --foreground: 240 5% 88%; /* #E1E1E1 */
 
-    --card: 222 47% 15%; /* #162039 */
-    --card-foreground: 210 40% 98%;
+    --card: 240 5% 88% / 0.05; /* rgba(255,255,255,0.05) */
+    --card-foreground: 240 5% 88%;
 
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 225 33% 9%;
+    --popover-foreground: 240 5% 88%;
 
-    --primary: 289 83% 54%; /* #BE29EC */
-    --primary-foreground: 210 40% 98%;
+    --primary: 283 50% 61%; /* #B16CEA */
+    --primary-foreground: 240 5% 88%;
 
-    --secondary: 217 33% 20%; /* #29364b */
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 167 95% 58%; /* #2AFADF */
+    --secondary-foreground: 225 33% 9%;
 
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 28% 47%; /* #64748B */
+    --muted: 223 14% 30%; /* #A3AAB4 */
+    --muted-foreground: 223 14% 50%; 
 
-    --accent: 174 57% 53%; /* #4FD1C5 */
-    --accent-foreground: 222 47% 11%;
+    --accent: 167 95% 58%;
+    --accent-foreground: 225 33% 9%;
 
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 100% 71%; /* #FF6B6B */
+    --destructive-foreground: 240 5% 88%;
 
-    --border: 217 33% 25%; /* #334155 */
-    --input: 217 33% 25%;
-    --ring: 330 100% 65%; /* #FF4D9E */
+    --border: 240 2% 24%; /* #2E2E3E */
+    --input: 240 2% 24%;
+    --ring: 167 95% 58%;
 
     --radius: 0.5rem;
   }
@@ -49,7 +49,15 @@
 
 @layer components {
   .glass-card {
-    @apply bg-card/60 backdrop-blur-xl border border-border/20;
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  
+  .neon-glow {
+    transition: all 0.3s ease;
   }
 
   .neon-glow-primary {
@@ -70,10 +78,10 @@
   }
 
   .neon-glow-urgent {
-    box-shadow: 0 0 3px hsl(0 84% 60% / 0.8), 0 0 15px hsl(0 84% 60% / 0.4);
+    box-shadow: 0 0 3px hsl(var(--destructive) / 0.8), 0 0 15px hsl(var(--destructive) / 0.4);
   }
   .neon-glow-normal {
-    box-shadow: 0 0 3px hsl(var(--accent) / 0.6), 0 0 15px hsl(var(--accent) / 0.3);
+    box-shadow: 0 0 3px hsl(158 64% 56% / 0.6), 0 0 15px hsl(158 64% 56% / 0.3);
   }
 
   .problem-card-hover-effect {
