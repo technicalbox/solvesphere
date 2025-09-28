@@ -1,11 +1,12 @@
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Search, Plus, Zap } from "lucide-react";
+import { Search, Plus, Zap, ArrowDown } from "lucide-react";
 import { problems } from "@/lib/placeholder-data";
 import { ProblemCard } from "@/components/problem-card";
 import Link from "next/link";
 import { SiteHeader } from "@/components/layout/header";
 import { SiteFooter } from "@/components/layout/footer";
+import { SearchBar } from "@/components/search-bar";
+import { TypewriterEffect } from "@/components/typewriter-effect";
 
 export default function Home() {
   const trendingProblems = problems.filter(p => p.isTrending);
@@ -15,7 +16,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main className="flex-1">
-        <section className="relative w-full h-[50vh] flex items-center justify-center text-center overflow-hidden">
+        <section className="relative w-full h-[60vh] flex items-center justify-center text-center overflow-hidden">
           <div 
             className="absolute inset-0 bg-cover bg-center z-0" 
             style={{ 
@@ -24,23 +25,18 @@ export default function Home() {
             }}
             data-ai-hint="abstract network"
           />
+           <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-accent/10 animate-pulse " />
           <div className="relative z-10 container flex flex-col items-center gap-4">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
+            <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-primary via-accent to-secondary-foreground bg-[length:200%_auto] animate-title-gradient bg-clip-text text-transparent tracking-tighter">
               SolveSphere
             </h1>
-            <p className="max-w-[700px] text-lg text-muted-foreground">
-              The collaborative platform where communities turn challenges into solutions.
-            </p>
-            <div className="w-full max-w-xl mt-4">
-              <form className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search for problems, solutions, tags..."
-                  className="w-full pl-12 h-12 rounded-full glass-card text-base focus-visible:ring-accent"
-                />
-              </form>
+            <TypewriterEffect />
+            <div className="w-full max-w-2xl mt-8">
+              <SearchBar />
             </div>
+          </div>
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+            <ArrowDown className="h-8 w-8 text-white/50 animate-[scroll-down_2s_ease-in-out_infinite] [filter:drop-shadow(0_0_5px_hsl(var(--accent)))]" />
           </div>
         </section>
 
@@ -50,12 +46,12 @@ export default function Home() {
               <Zap className="text-accent" />
               <h2 className="text-3xl font-bold tracking-tight">Trending Problems</h2>
             </div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {trendingProblems.map((problem, index) => (
                 <ProblemCard 
                   key={problem.id}
                   problem={problem}
-                  animationDelay={index * 100}
+                  isFeatured={index === 0}
                 />
               ))}
             </div>
@@ -64,11 +60,10 @@ export default function Home() {
           <div>
             <h2 className="text-3xl font-bold tracking-tight mb-6">Latest Problems</h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {otherProblems.map((problem, index) => (
+              {otherProblems.map((problem) => (
                 <ProblemCard 
                   key={problem.id}
                   problem={problem}
-                  animationDelay={(trendingProblems.length + index) * 100}
                 />
               ))}
             </div>
@@ -80,7 +75,7 @@ export default function Home() {
       <Link href="/new">
         <Button
           size="lg"
-          className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg shadow-primary/30"
+          className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg neon-glow-primary"
           aria-label="Post a new problem"
         >
           <Plus className="h-8 w-8" />
