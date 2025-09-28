@@ -22,11 +22,6 @@ const priorityClasses: Record<Problem['priority'], { glow: string, tag: string }
 
 export function ProblemCard({ problem, className, isFeatured = false, ...props }: ProblemCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = cardRef.current;
@@ -54,12 +49,10 @@ export function ProblemCard({ problem, className, isFeatured = false, ...props }
         onMouseLeave={handleMouseLeave}
         className={cn(
             "glass-card flex flex-col h-full transition-all duration-300 problem-card-hover-effect",
-            isMounted ? "opacity-100 animate-fade-in-up" : "opacity-0",
             isFeatured && 'md:scale-105 md:hover:scale-110',
             priorityConfig.glow,
             className
         )}
-        style={{ animationDelay: isMounted ? (props.style?.animationDelay || '0s') : '0s', ...props.style }}
         {...props}>
         <CardHeader>
           <div className="flex items-start justify-between gap-4">

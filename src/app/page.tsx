@@ -1,5 +1,4 @@
-import { Button } from "@/components/ui/button";
-import { ArrowDown, Plus, Zap } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { problems } from "@/lib/placeholder-data";
 import { ProblemCard } from "@/components/problem-card";
 import Link from "next/link";
@@ -8,6 +7,8 @@ import { SiteFooter } from "@/components/layout/footer";
 import { SearchBar } from "@/components/search-bar";
 import { TypewriterEffect } from "@/components/typewriter-effect";
 import { Logo } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { Plus, Zap } from "lucide-react";
 
 export default function Home() {
   const trendingProblems = problems.filter(p => p.isTrending);
@@ -31,7 +32,7 @@ export default function Home() {
             </div>
           </div>
           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
-            <ArrowDown className="h-8 w-8 text-white/50 animate-[scroll-down_2s_ease-in-out_infinite] [filter:drop-shadow(0_0_5px_hsl(var(--accent)))]" />
+            <ArrowDown className="h-8 w-8 text-white/50 animate-scroll-down [filter:drop-shadow(0_0_5px_hsl(var(--accent)))]" />
           </div>
         </section>
 
@@ -47,6 +48,7 @@ export default function Home() {
                   key={problem.id}
                   problem={problem}
                   isFeatured={index === 0}
+                  className="animate-fade-in-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 />
               ))}
@@ -60,6 +62,7 @@ export default function Home() {
                 <ProblemCard 
                   key={problem.id}
                   problem={problem}
+                  className="animate-fade-in-up"
                   style={{ animationDelay: `${(trendingProblems.length + index) * 100}ms` }}
                 />
               ))}
