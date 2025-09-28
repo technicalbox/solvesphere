@@ -43,27 +43,32 @@ export const Logo = (props: SVGProps<SVGSVGElement>) => {
                     <stop offset="0%" stopColor="hsl(var(--primary))" />
                     <stop offset="100%" stopColor="hsl(var(--accent))" />
                 </linearGradient>
+                <radialGradient id="sphere-gradient" cx="35%" cy="35%" r="75%" fx="35%" fy="35%">
+                    <stop offset="0%" stopColor="hsl(var(--accent))" stopOpacity="0.7" />
+                    <stop offset="60%" stopColor="hsl(var(--primary))" stopOpacity="0.8" />
+                    <stop offset="100%" stopColor="hsl(var(--background))" stopOpacity="1" />
+                </radialGradient>
+                 <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="hsl(var(--primary) / 0.8)" />
+                    <stop offset="50%" stopColor="hsl(var(--accent) / 0.8)" />
+                    <stop offset="100%" stopColor="hsl(var(--primary) / 0.8)" />
+                </linearGradient>
             </defs>
-            <g>
-                <path
-                    d="M50,10A40,40,0,1,1,10,50,40,40,0,0,1,50,10"
-                    stroke="url(#logo-gradient)"
-                    strokeWidth="8"
-                />
-                <path
-                    d="M30,50H70"
-                    stroke="url(#logo-gradient)"
-                    strokeWidth="8"
-                    strokeLinecap="round"
-                />
-                <path
-                    d="M50,30V70"
-                    stroke="url(#logo-gradient)"
-                    strokeWidth="8"
-                    strokeLinecap="round"
-                />
-                <circle cx="50" cy="50" r="10" stroke="url(#logo-gradient)" strokeWidth="6" />
-            </g>
+            <circle cx="50" cy="50" r="45" fill="url(#sphere-gradient)" stroke="url(#logo-gradient)" strokeWidth="1" />
+            <path 
+                d="M15 50 A 35 15 0 1 0 85 50 A 35 15 0 1 0 15 50 Z"
+                stroke="url(#ring-gradient)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                transform="rotate(-20 50 50)"
+            />
+             <path 
+                d="M50 15 A 15 35 0 1 0 50 85 A 15 35 0 1 0 50 15 Z"
+                stroke="url(#ring-gradient)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                transform="rotate(20 50 50)"
+            />
         </svg>
     )
 };
