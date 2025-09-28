@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
+import { AuthProvider } from '@/hooks/use-auth';
 
 export const metadata: Metadata = {
   title: 'SolveSphere – Where communities solve problems together.',
@@ -24,10 +25,12 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body className={cn("min-h-screen bg-background font-body antialiased")}>
-        <div className="relative flex min-h-dvh flex-col">
-            {children}
-        </div>
-        <Toaster />
+        <AuthProvider>
+            <div className="relative flex min-h-dvh flex-col">
+                {children}
+            </div>
+            <Toaster />
+        </AuthProvider>
       </body>
     </html>
   );

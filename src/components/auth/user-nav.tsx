@@ -13,12 +13,19 @@ import {
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LogIn, User, LifeBuoy, LogOut, Settings } from 'lucide-react';
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
 
 export function UserNav() {
-  // In a real app, this would come from an auth context. For now, we simulate a logged-out state.
-  const isLoggedIn = false;
+  const { user, logout } = useAuth();
+  const router = useRouter();
 
-  if (!isLoggedIn) {
+  const handleLogout = async () => {
+    await logout();
+    router.push('/');
+  };
+
+  if (!user) {
     return (
       <Link href="/sign-in">
         <Button variant="secondary" size="sm" className='bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20'>
@@ -34,17 +41,17 @@ export function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-8 w-8">
-            <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="@user" />
-            <AvatarFallback>SS</AvatarFallback>
+            <AvatarImage src={user.photoURL ?? ""} alt={user.displayName ?? ""} />
+            <AvatarFallback>{user.displayName?.substring(0, 2).toUpperCase() ?? 'U'}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">solvesphere_user</p>
+            <p className="text-sm font-medium leading-none">{user.displayName}</p>
             <p className="text-xs leading-none text-muted-foreground">
-              user@solvesphere.com
+              {user.email}
             </p>
           </div>
         </DropdownMenuLabel>
@@ -66,7 +73,7 @@ export function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={handleLogout}>
           <LogOut className="mr-2 h-4 w-4" />
           <span>Log out</span>
         </DropdownMenuItem>

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { UserAuthForm } from '@/components/auth/user-auth-form';
 import { Logo } from '@/components/icons';
-import Image from 'next/image';
 
 export default function SignInPage() {
   return (
@@ -33,11 +32,12 @@ export default function SignInPage() {
           </div>
           <UserAuthForm />
           <p className="px-8 text-center text-sm text-muted-foreground">
+            Don't have an account?{' '}
             <Link
-              href="/"
+              href="/sign-up"
               className="hover:text-primary underline underline-offset-4"
             >
-              Back to Home
+              Sign Up
             </Link>
           </p>
         </div>
