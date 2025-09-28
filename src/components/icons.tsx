@@ -33,7 +33,7 @@ export const Icons = {
 export const Logo = (props: SVGProps<SVGSVGElement>) => {
     return (
         <svg
-            viewBox="0 0 100 100"
+            viewBox="-2 -2 104 104"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             {...props}
@@ -43,32 +43,29 @@ export const Logo = (props: SVGProps<SVGSVGElement>) => {
                     <stop offset="0%" stopColor="hsl(var(--primary))" />
                     <stop offset="100%" stopColor="hsl(var(--accent))" />
                 </linearGradient>
-                <radialGradient id="sphere-gradient" cx="35%" cy="35%" r="75%" fx="35%" fy="35%">
-                    <stop offset="0%" stopColor="hsl(var(--accent))" stopOpacity="0.7" />
-                    <stop offset="60%" stopColor="hsl(var(--primary))" stopOpacity="0.8" />
-                    <stop offset="100%" stopColor="hsl(var(--background))" stopOpacity="1" />
+                <radialGradient id="sphere-glow" cx="40%" cy="40%" r="50%" fx="30%" fy="30%">
+                    <stop offset="0%" stopColor="hsl(var(--accent) / 0.8)" />
+                    <stop offset="100%" stopColor="hsl(var(--primary) / 0)" />
                 </radialGradient>
-                 <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="hsl(var(--primary) / 0.8)" />
-                    <stop offset="50%" stopColor="hsl(var(--accent) / 0.8)" />
-                    <stop offset="100%" stopColor="hsl(var(--primary) / 0.8)" />
-                </linearGradient>
+                <radialGradient id="sphere-main" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="hsl(var(--background) / 0.1)" />
+                    <stop offset="100%" stopColor="hsl(var(--primary) / 0.5)" />
+                </radialGradient>
             </defs>
-            <circle cx="50" cy="50" r="45" fill="url(#sphere-gradient)" stroke="url(#logo-gradient)" strokeWidth="1" />
-            <path 
-                d="M15 50 A 35 15 0 1 0 85 50 A 35 15 0 1 0 15 50 Z"
-                stroke="url(#ring-gradient)"
-                strokeWidth="3"
-                strokeLinecap="round"
-                transform="rotate(-20 50 50)"
-            />
-             <path 
-                d="M50 15 A 15 35 0 1 0 50 85 A 15 35 0 1 0 50 15 Z"
-                stroke="url(#ring-gradient)"
-                strokeWidth="3"
-                strokeLinecap="round"
-                transform="rotate(20 50 50)"
-            />
+            
+            <circle cx="50" cy="50" r="50" fill="url(#sphere-main)" stroke="hsl(var(--primary) / 0.3)" />
+            <circle cx="50" cy="50" r="50" fill="url(#sphere-glow)" />
+
+            {/* <!-- Animated Rings --> */}
+            <g style={{ animation: 'orbit-xy 12s linear infinite' }}>
+                <ellipse cx="50" cy="50" rx="48" ry="18" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeOpacity="0.7" transform="rotate(-15 50 50)" />
+            </g>
+            <g style={{ animation: 'orbit-yx 10s linear infinite' }}>
+                <ellipse cx="50" cy="50" rx="24" ry="48" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeOpacity="0.7" transform="rotate(15 50 50)" />
+            </g>
+            <g style={{ animation: 'orbit-z 8s linear infinite' }}>
+                 <ellipse cx="50" cy="50" rx="40" ry="40" stroke="hsl(var(--accent) / 0.5)" strokeWidth="1" strokeDasharray="4 8" />
+            </g>
         </svg>
     )
 };
