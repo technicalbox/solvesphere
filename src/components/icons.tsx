@@ -53,20 +53,16 @@ export const Logo = (props: SVGProps<SVGSVGElement>) => {
                 </radialGradient>
             </defs>
             
-            <g style={{ animation: 'sphere-rotate 20s linear infinite' }}>
-              <circle cx="50" cy="50" r="50" fill="url(#sphere-main)" stroke="hsl(var(--primary) / 0.3)" />
-              <circle cx="50" cy="50" r="50" fill="url(#sphere-glow)" />
+            <circle cx="50" cy="50" r="40" fill="url(#sphere-main)" stroke="hsl(var(--primary) / 0.3)" />
+            <circle cx="50" cy="50" r="40" fill="url(#sphere-glow)" />
 
-              {/* <!-- Animated Rings --> */}
-              <g>
-                  <ellipse cx="50" cy="50" rx="48" ry="18" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeOpacity="0.7" transform="rotate(-15 50 50)" />
-              </g>
-              <g>
-                  <ellipse cx="50" cy="50" rx="24" ry="48" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeOpacity="0.7" transform="rotate(15 50 50)" />
-              </g>
-              <g>
-                  <ellipse cx="50" cy="50" rx="40" ry="40" stroke="hsl(var(--accent) / 0.5)" strokeWidth="1" strokeDasharray="4 8" />
-              </g>
+            <g style={{ transformStyle: 'preserve-3d', transform: 'translate3d(50px, 50px, 0)' }}>
+                <g style={{ animation: 'revolution-1 15s linear infinite' }}>
+                    <ellipse cx="0" cy="0" rx="48" ry="18" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeOpacity="0.7" />
+                </g>
+                <g style={{ animation: 'revolution-2 10s linear infinite' }}>
+                    <ellipse cx="0" cy="0" rx="24" ry="48" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeOpacity="0.7" />
+                </g>
             </g>
         </svg>
     )

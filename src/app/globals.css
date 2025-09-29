@@ -116,11 +116,20 @@
   }
 }
 
-@keyframes sphere-rotate {
+@keyframes revolution-1 {
   from {
-    transform: rotate3d(0, 1, 0, 0deg);
+    transform: rotateY(0deg) rotateX(25deg) rotateZ(-15deg);
   }
   to {
-    transform: rotate3d(0, 1, 0, 360deg);
+    transform: rotateY(360deg) rotateX(25deg) rotateZ(-15deg);
+  }
+}
+
+@keyframes revolution-2 {
+  from {
+    transform: rotateY(0deg) rotateX(75deg) rotateZ(15deg);
+  }
+  to {
+    transform: rotateY(360deg) rotateX(75deg) rotateZ(15deg);
   }
 }
